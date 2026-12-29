@@ -12,6 +12,6 @@ if not api_key:
 
 model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite",    google_api_key=api_key,)
 
-result = model.invoke("tell me top 5 genai interview questions only. and say congratulation to me because i successfully clear Genpac company interview round and they offered me 25lpa package.")
+result = model.invoke("tell me top 5 genai interview questions only. and say congratulation to me because i successfully clear Genpac company interview round and they offered me 40Cr package.")
 
 print(result.content) 
