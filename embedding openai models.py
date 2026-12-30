@@ -2,33 +2,23 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from langchain_openai import OpenAIEmbeddings
+from langchain_anthropic import ChatAnthropic
+
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 
-api_key = os.getenv("OPENAI_API_KEY")
+api_key = os.getenv("ANTHROPIC_API_KEY")
 if not api_key:
-    raise ValueError("OPENAI_API_KEY is missing. Add it to the .env file.")
+    raise ValueError("ANTHROPIC_API_KEY is missing. Add it to the .env file.")
 
-embeddings = OpenAIEmbeddings(
-    model="text-embedding-3-small",
-    api_key=api_key,
+model = ChatAnthropic(
+    model="claude-haiku-4-5-20251001",
+    anthropic_api_key=api_key,
+    max_tokens=300,
 )
 
-texts = [
-    "Python is a popular programming language.",
-    "Python is commonly used for AI and software development.",
-    "A cat is sleeping on the sofa.",
-]
+response = model.invoke(
+    "Write a good morning quote of the day!"
+)
 
-vectors = embeddings.embed_documents(texts)
-
-print("Number of texts:", len(vectors))
-print("Vector size:", len(vectors[0]))
-
-query_vector = embeddings.embed_query("What is Python used for?")
-print("Query vector size:", len(query_vector))
-
-print("\nText vectors:")
-for text, vector in zip(texts, vectors):
-    print(f"{text}\nFirst 5 values: {vector[:5]}")
+print(response.content)
