@@ -12,9 +12,19 @@ model = ChatGoogleGenerativeAI(
     google_api_key=api_key,
 )
 
+chat_history = []
+
 while True:
     userinput = input("you: ")
-    if userinput == "exit":
+    if userinput.lower() == "exit":
         break
-    response = model.invoke(userinput)
-    print("AI: ",response.text)
+
+    chat_history.append("User: " + userinput)
+    conversation = "\n".join(chat_history)
+
+    response = model.invoke(conversation)
+
+    print("AI: ", response.text)
+    chat_history.append("AI: " + response.text)
+
+print("Chat History:", chat_history)
